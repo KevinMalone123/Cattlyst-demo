@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animal Performance - Region Portal</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=13">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-logo">
+          <div class="brand-ring"></div>
+          <span>Gallagher</span>
+        </div>
+        <h1>Animal Performance - Region Portal</h1>
+      </div>
+
+      <div class="search-wrap">
+        <label class="search-box" for="region-tile-search">
+          <input id="region-tile-search" type="search" placeholder="Search Tile..." autocomplete="off">
+          <span class="search-icon">&#8981;</span>
+        </label>
+      </div>
+
+      <div class="profile-block">
+        <div class="profile-icon">&#9673;</div>
+        <span>Llew</span>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <a class="side-link" href="index.html">
+          <span class="side-icon">&#9636;</span>
+          <span>Sessions</span>
+        </a>
+        <a class="side-link" href="benchmarking.html">
+          <span class="side-icon">&#9871;</span>
+          <span>Benchmarking</span>
+        </a>
+        <a class="side-link" href="district-tiles.html">
+          <span class="side-icon">&#9635;</span>
+          <span>District Tiles</span>
+        </a>
+        <a class="side-link active" href="region-tiles.html">
+          <span class="side-icon">&#9711;</span>
+          <span>Region Tiles</span>
+        </a>
+        <a class="side-link" href="map-editor.html">
+          <span class="side-icon">&#9998;</span>
+          <span>Map Editor</span>
+        </a>
+      </aside>
+
+      <main class="content">
+        <section class="editor-layout">
+          <div class="editor-main">
+            <div class="benchmark-header">
+              <h2>Region Assignment</h2>
+              <p>Select district tiles, assign them to a region, and save the region grouping separately from the district-name map.</p>
+            </div>
+
+            <div class="editor-toolbar">
+              <button id="save-region-groups" class="editor-action primary" type="button">Save Regions</button>
+              <button id="copy-region-json" class="editor-action" type="button">Copy JSON</button>
+              <button id="clear-region-selection" class="editor-action" type="button">Clear Selection</button>
+              <span id="region-status" class="editor-status">Ready</span>
+            </div>
+
+            <div class="benchmark-map-panel">
+              <div class="benchmark-panel-head">
+                <h3>Assign Tiles To Regions</h3>
+                <p>Select one or more district tiles, apply a region name, and use the region list to review coverage counts.</p>
+              </div>
+              <div class="tile-portal-layout">
+                <div class="tile-map-panel">
+                  <div class="tile-map-shell">
+                    <svg id="region-tile-svg" class="district-tile-svg" viewBox="0 0 798 1174.86" aria-label="Region assignment map"></svg>
+                  </div>
+                </div>
+
+                <div class="tile-side-panel">
+                  <div class="map-side-card">
+                    <span class="benchmark-label">Selected Tiles</span>
+                    <strong id="region-selected-count">0 selected</strong>
+                    <p id="region-selected-ids">No tiles selected.</p>
+                  </div>
+
+                  <div class="map-side-card">
+                    <label class="benchmark-field">
+                      <span>Assign Region</span>
+                      <input id="region-name-input" list="region-name-options" type="text" placeholder="Region name">
+                      <datalist id="region-name-options"></datalist>
+                    </label>
+                    <button id="apply-region-name" class="editor-action primary" type="button">Apply Region To Selection</button>
+                    <button id="clear-region-name" class="editor-action" type="button">Clear Region From Selection</button>
+                  </div>
+
+                  <div class="map-side-card">
+                    <span class="benchmark-label">Current Selection Region</span>
+                    <strong id="selection-region-label">Unassigned</strong>
+                  </div>
+
+                  <div class="map-side-card tile-list-card">
+                    <span class="benchmark-label">Region Registry</span>
+                    <div id="region-list" class="editor-area-list"></div>
+                  </div>
+
+                  <div class="map-side-card tile-list-card">
+                    <span class="benchmark-label">Tile Registry</span>
+                    <div id="region-tile-list" class="editor-area-list"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="region-tiles.js?v=1"></script>
+</body>
+</html>

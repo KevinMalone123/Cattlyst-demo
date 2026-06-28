@@ -1,0 +1,14 @@
+.vscode/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+server.err.log
+server.out.log
+
+.DS_Store
+Thumbs.db
+
+clickhouse_data/
+mock_benchmark_data/

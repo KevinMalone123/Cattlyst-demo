@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5d6468"/>
+      <stop offset="100%" stop-color="#8d816a"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5f6558"/>
+      <stop offset="100%" stop-color="#313731"/>
+    </linearGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#927241"/>
+      <stop offset="100%" stop-color="#5d4d2f"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="380" fill="url(#sky)"/>
+  <path d="M0 150 C120 115 210 135 320 110 C455 80 575 155 720 102 C790 77 848 90 900 78 L900 260 L0 260 Z" fill="url(#hill)" opacity="0.95"/>
+  <path d="M0 210 C160 178 290 210 390 194 C530 172 656 222 900 180 L900 380 L0 380 Z" fill="url(#grass)"/>
+  <rect x="0" y="193" width="900" height="5" fill="#59524a" opacity="0.75"/>
+  <rect x="0" y="205" width="900" height="4" fill="#736a5f" opacity="0.75"/>
+  <g fill="#1b1a18">
+    <ellipse cx="68" cy="184" rx="31" ry="16"/>
+    <ellipse cx="140" cy="190" rx="35" ry="18"/>
+    <ellipse cx="205" cy="181" rx="28" ry="14"/>
+    <ellipse cx="276" cy="188" rx="38" ry="18"/>
+    <ellipse cx="352" cy="184" rx="33" ry="16"/>
+    <ellipse cx="430" cy="191" rx="39" ry="19"/>
+    <ellipse cx="514" cy="182" rx="30" ry="15"/>
+    <ellipse cx="594" cy="190" rx="35" ry="17"/>
+    <ellipse cx="680" cy="183" rx="31" ry="15"/>
+    <ellipse cx="760" cy="189" rx="36" ry="18"/>
+    <ellipse cx="842" cy="186" rx="34" ry="17"/>
+  </g>
+  <g stroke="#181716" stroke-width="3">
+    <line x1="43" y1="174" x2="32" y2="160"/>
+    <line x1="121" y1="181" x2="113" y2="166"/>
+    <line x1="194" y1="173" x2="181" y2="159"/>
+    <line x1="267" y1="181" x2="254" y2="166"/>
+    <line x1="343" y1="176" x2="331" y2="161"/>
+    <line x1="418" y1="182" x2="405" y2="168"/>
+    <line x1="500" y1="174" x2="489" y2="160"/>
+    <line x1="581" y1="183" x2="569" y2="167"/>
+    <line x1="664" y1="175" x2="653" y2="160"/>
+    <line x1="744" y1="182" x2="732" y2="167"/>
+    <line x1="824" y1="179" x2="811" y2="164"/>
+  </g>
+</svg>

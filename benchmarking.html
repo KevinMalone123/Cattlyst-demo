@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animal Performance - Benchmarking</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-logo">
+          <div class="brand-ring"></div>
+          <span>Gallagher</span>
+        </div>
+        <h1>Animal Performance - Benchmarking</h1>
+      </div>
+
+      <div class="search-wrap">
+        <label class="search-box" for="benchmark-search">
+          <input id="benchmark-search" type="search" placeholder="Search Benchmark..." autocomplete="off">
+          <span class="search-icon">&#8981;</span>
+        </label>
+      </div>
+
+      <div class="profile-block">
+        <div class="profile-icon">&#9673;</div>
+        <span>Llew</span>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <a class="side-link" href="#">
+          <span class="side-icon">&#8962;</span>
+          <span>Home</span>
+        </a>
+        <a class="side-link" href="index.html">
+          <span class="side-icon">&#9636;</span>
+          <span>Sessions</span>
+        </a>
+        <a class="side-link active" href="benchmarking.html">
+          <span class="side-icon">&#9871;</span>
+          <span>Benchmarking</span>
+        </a>
+        <a class="side-link" href="#">
+          <span class="side-icon">&#9680;</span>
+          <span>Animals</span>
+        </a>
+        <a class="side-link" href="#">
+          <span class="side-icon">&#8997;</span>
+          <span>Mobs</span>
+        </a>
+        <a class="side-link" href="#">
+          <span class="side-icon">&#9678;</span>
+          <span>Groups</span>
+        </a>
+        <a class="side-link" href="#">
+          <span class="side-icon">&#9112;</span>
+          <span>Draft Lists</span>
+        </a>
+        <a class="side-link" href="#">
+          <span class="side-icon">&#9881;</span>
+          <span>Data Fields</span>
+        </a>
+        <a class="side-link" href="#">
+          <span class="side-icon">&#8999;</span>
+          <span>Pedigree</span>
+        </a>
+        <a class="side-link" href="#">
+          <span class="side-icon">&#8670;</span>
+          <span>Upload</span>
+        </a>
+        <a class="side-link" href="#">
+          <span class="side-icon">&#8688;</span>
+          <span>Software</span>
+        </a>
+      </aside>
+
+      <main class="content">
+        <section class="benchmark-layout">
+          <div class="benchmark-main">
+            <div class="benchmark-filter-panel">
+              <div class="benchmark-filter-grid benchmark-filter-grid-two">
+                <label class="benchmark-field">
+                  <span>Age</span>
+                  <select id="benchmark-age">
+                    <option>R1</option>
+                    <option selected>R2</option>
+                    <option>R3</option>
+                    <option>R4</option>
+                    <option>MA</option>
+                  </select>
+                </label>
+                <label class="benchmark-field">
+                  <span>Stock Class</span>
+                  <select id="benchmark-stock-class">
+                    <option>Heifers</option>
+                    <option>Steers</option>
+                    <option selected>Bulls</option>
+                    <option>Cows</option>
+                    <option>In calf-Heifers</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="benchmark-map-panel">
+              <div class="benchmark-scope-bar">
+                <div class="benchmark-field">
+                  <span>Benchmark Scope</span>
+                  <div class="benchmark-scope-switch" role="tablist" aria-label="Benchmark Scope">
+                    <button class="benchmark-scope-button active" type="button" data-scope="district" aria-selected="true">District</button>
+                    <button class="benchmark-scope-button" type="button" data-scope="region" aria-selected="false">Region</button>
+                    <button class="benchmark-scope-button" type="button" data-scope="island" aria-selected="false">Island</button>
+                  </div>
+                </div>
+              </div>
+              <div class="benchmark-panel-head">
+              </div>
+              <div class="benchmark-map-layout">
+                <div class="nz-map-shell">
+                  <svg
+                    id="benchmark-map-svg"
+                    class="district-tile-svg benchmark-tile-svg"
+                    viewBox="0 0 798 1174.86"
+                    aria-label="New Zealand benchmark scope map"
+                  ></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="summary-panel">
+            <div class="summary-hero">
+              <div class="hero-overlay"></div>
+              <div class="hero-ring">
+                <strong>NZ</strong>
+                <span>Map</span>
+              </div>
+            </div>
+            <div class="summary-blank benchmark-notes">
+              <h3>Weekly ADG Trend</h3>
+              <p id="benchmark-chart-subtitle">Average daily gain for the selected benchmark scope.</p>
+              <div class="benchmark-chart-card">
+                <svg id="benchmark-adg-chart" class="benchmark-chart-svg" viewBox="0 0 560 440" aria-label="Weekly average daily gain chart"></svg>
+                <div id="benchmark-chart-empty" class="benchmark-chart-empty">Loading chart...</div>
+              </div>
+              <div class="benchmark-ranking-panel">
+                <div class="benchmark-ranking-head">
+                  <h3>Scope Rankings</h3>
+                  <div class="benchmark-metric-switch" role="tablist" aria-label="Ranking metric">
+                    <button class="benchmark-metric-button active" type="button" data-metric="adg" aria-selected="true">ADG</button>
+                    <button class="benchmark-metric-button" type="button" data-metric="weight" aria-selected="false">Avg Weight</button>
+                  </div>
+                </div>
+                <p id="benchmark-ranking-subtitle" class="benchmark-ranking-subtitle">Ranking current scope by average daily gain.</p>
+                <div class="benchmark-ranking-list-card">
+                  <div class="benchmark-ranking-list-head">
+                    <span>#</span>
+                    <span>Location</span>
+                    <span>Animals</span>
+                    <span>Value</span>
+                  </div>
+                  <div id="benchmark-ranking-empty" class="benchmark-ranking-empty">Loading rankings...</div>
+                  <div id="benchmark-ranking-list" class="benchmark-ranking-list" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="benchmark-full-width-panel">
+          <div class="benchmark-panel benchmark-session-panel">
+            <div class="benchmark-panel-head">
+              <h3>Imported Session Analysis</h3>
+            </div>
+            <div class="benchmark-session-body">
+              <label class="benchmark-field">
+                <span>Session From Sessions Page</span>
+                <select id="benchmark-session-select"></select>
+              </label>
+              <div id="benchmark-session-summary" class="benchmark-session-summary"></div>
+              <div id="benchmark-session-analysis-empty" class="benchmark-session-analysis-empty">Select a session to compare it against the selected benchmark scope.</div>
+              <div id="benchmark-session-analysis" class="benchmark-session-analysis-grid"></div>
+              <div id="benchmark-session-selected-analysis" class="benchmark-session-selected-analysis"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="benchmarking.js?v=21"></script>
+</body>
+</html>

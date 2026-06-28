@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animal Performance - District Tile Portal</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=12">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-logo">
+          <div class="brand-ring"></div>
+          <span>Gallagher</span>
+        </div>
+        <h1>Animal Performance - District Tile Portal</h1>
+      </div>
+
+      <div class="search-wrap">
+        <label class="search-box" for="tile-search">
+          <input id="tile-search" type="search" placeholder="Search Tile..." autocomplete="off">
+          <span class="search-icon">&#8981;</span>
+        </label>
+      </div>
+
+      <div class="profile-block">
+        <div class="profile-icon">&#9673;</div>
+        <span>Llew</span>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <a class="side-link" href="index.html">
+          <span class="side-icon">&#9636;</span>
+          <span>Sessions</span>
+        </a>
+        <a class="side-link" href="benchmarking.html">
+          <span class="side-icon">&#9871;</span>
+          <span>Benchmarking</span>
+        </a>
+        <a class="side-link active" href="district-tiles.html">
+          <span class="side-icon">&#9635;</span>
+          <span>District Tiles</span>
+        </a>
+        <a class="side-link" href="region-tiles.html">
+          <span class="side-icon">&#9711;</span>
+          <span>Region Tiles</span>
+        </a>
+        <a class="side-link" href="map-editor.html">
+          <span class="side-icon">&#9998;</span>
+          <span>Map Editor</span>
+        </a>
+      </aside>
+
+      <main class="content">
+        <section class="editor-layout">
+          <div class="editor-main">
+            <div class="benchmark-header">
+              <h2>District Boundary Verification</h2>
+              <p>Verify each district tile against the current NZ map, assign the correct district name, and merge multiple tiles into one renamed district where required.</p>
+            </div>
+
+            <div class="editor-toolbar">
+              <button id="save-tiles" class="editor-action primary" type="button">Save Tiles</button>
+              <button id="copy-tiles-json" class="editor-action" type="button">Copy JSON</button>
+              <button id="clear-selection" class="editor-action" type="button">Clear Selection</button>
+              <span id="tile-status" class="editor-status">Ready</span>
+            </div>
+
+            <div class="benchmark-map-panel">
+              <div class="benchmark-panel-head">
+                <h3>Selectable District Tiles</h3>
+                <p>Muted map by default. Selected district tile turns orange. Use multi-select to merge neighbouring tiles into one district name.</p>
+              </div>
+              <div class="tile-portal-layout">
+                <div class="tile-map-panel">
+                  <div class="tile-map-shell">
+                    <svg id="district-tile-svg" class="district-tile-svg" viewBox="0 0 798 1174.86" aria-label="District tile verification map"></svg>
+                  </div>
+                </div>
+
+                <div class="tile-side-panel">
+                  <div class="map-side-card">
+                    <span class="benchmark-label">Selected Tiles</span>
+                    <strong id="selected-tile-count">0 selected</strong>
+                    <p id="selected-tile-ids">No tiles selected.</p>
+                  </div>
+
+                  <div class="map-side-card">
+                    <label class="benchmark-field">
+                      <span>Assign District Name</span>
+                      <input id="district-name-input" list="district-name-options" type="text" placeholder="District name">
+                      <datalist id="district-name-options"></datalist>
+                    </label>
+                    <button id="apply-district-name" class="editor-action primary" type="button">Apply Name To Selection</button>
+                  </div>
+
+                  <div class="map-side-card">
+                    <label class="benchmark-field">
+                      <span>Merge And Rename</span>
+                      <input id="merge-name-input" type="text" placeholder="New merged district name">
+                    </label>
+                    <button id="merge-selection" class="editor-action primary" type="button">Merge Selection</button>
+                  </div>
+
+                  <div class="map-side-card tile-list-card">
+                    <span class="benchmark-label">Tile Registry</span>
+                    <div id="tile-list" class="editor-area-list"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="district-tiles.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animal Performance - Map Editor</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=11">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-logo">
+          <div class="brand-ring"></div>
+          <span>Gallagher</span>
+        </div>
+        <h1>Animal Performance - Map Editor</h1>
+      </div>
+
+      <div class="search-wrap">
+        <label class="search-box" for="area-search">
+          <input id="area-search" type="search" placeholder="Search Area..." autocomplete="off">
+          <span class="search-icon">&#8981;</span>
+        </label>
+      </div>
+
+      <div class="profile-block">
+        <div class="profile-icon">&#9673;</div>
+        <span>Llew</span>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <a class="side-link" href="index.html">
+          <span class="side-icon">&#9636;</span>
+          <span>Sessions</span>
+        </a>
+        <a class="side-link" href="benchmarking.html">
+          <span class="side-icon">&#9871;</span>
+          <span>Benchmarking</span>
+        </a>
+        <a class="side-link" href="district-tiles.html">
+          <span class="side-icon">&#9635;</span>
+          <span>District Tiles</span>
+        </a>
+        <a class="side-link" href="region-tiles.html">
+          <span class="side-icon">&#9711;</span>
+          <span>Region Tiles</span>
+        </a>
+        <a class="side-link active" href="map-editor.html">
+          <span class="side-icon">&#9998;</span>
+          <span>Map Editor</span>
+        </a>
+      </aside>
+
+      <main class="content">
+        <section class="editor-layout">
+          <div class="editor-main">
+            <div class="benchmark-header">
+              <h2>Manual Map Placement</h2>
+              <p>Drag any marker to reposition it. Use this page as the one-off layout portal, then save the updated district positions back into the project.</p>
+            </div>
+
+            <div class="benchmark-filter-panel">
+              <div class="benchmark-filter-grid benchmark-filter-grid-three">
+                <label class="benchmark-field">
+                  <span>Scope</span>
+                  <select id="editor-scope">
+                    <option value="district" selected>District</option>
+                    <option value="region">Region</option>
+                    <option value="island">Island</option>
+                  </select>
+                </label>
+                <label class="benchmark-field">
+                  <span>X Offset</span>
+                  <input id="offset-x" type="number" step="0.1">
+                </label>
+                <label class="benchmark-field">
+                  <span>Y Offset</span>
+                  <input id="offset-y" type="number" step="0.1">
+                </label>
+              </div>
+            </div>
+
+            <div class="editor-toolbar">
+              <button id="save-layout" class="editor-action primary" type="button">Save Layout</button>
+              <button id="reset-scope" class="editor-action" type="button">Reset Scope</button>
+              <button id="copy-json" class="editor-action" type="button">Copy JSON</button>
+              <span id="editor-status" class="editor-status">Ready</span>
+            </div>
+
+            <div class="benchmark-map-panel">
+              <div class="benchmark-panel-head">
+                <h3>Drag To Reposition</h3>
+                <p>Markers update live. The selected marker can also be nudged precisely from the panel on the right.</p>
+              </div>
+              <div class="benchmark-map-layout">
+                <div class="nz-map-shell editor-map-shell">
+                  <img id="editor-map-image" class="nz-map-image" src="nz-map-district.svg" alt="Editable New Zealand map">
+                  <div id="editor-island-overlay" class="island-overlay" aria-hidden="true">
+                    <div class="island-band north-band">North Island</div>
+                    <div class="island-band south-band">South Island</div>
+                  </div>
+                  <div id="editor-map-areas" class="map-areas"></div>
+                </div>
+
+                <div class="map-side-panel editor-side-panel">
+                  <div class="map-side-card">
+                    <span class="benchmark-label">Selected Area</span>
+                    <strong id="editor-selected-name">None</strong>
+                  </div>
+                  <div class="map-side-card">
+                    <label class="benchmark-field">
+                      <span>X Position</span>
+                      <input id="selected-x" type="number" min="0" max="100" step="0.1">
+                    </label>
+                    <label class="benchmark-field">
+                      <span>Y Position</span>
+                      <input id="selected-y" type="number" min="0" max="100" step="0.1">
+                    </label>
+                    <button id="apply-selected" class="editor-action primary" type="button">Apply Selected</button>
+                  </div>
+                  <div class="map-side-card editor-list-card">
+                    <span class="benchmark-label">Areas</span>
+                    <div id="editor-area-list" class="editor-area-list"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="map-editor.js?v=1"></script>
+</body>
+</html>

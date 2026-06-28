@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animal Performance - All Sessions</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-logo">
+          <div class="brand-ring"></div>
+          <span>Gallagher</span>
+        </div>
+        <h1>Animal Performance - All Sessions</h1>
+      </div>
+
+      <div class="search-wrap">
+        <label class="search-box" for="session-search">
+          <input id="session-search" type="search" placeholder="Search Session..." autocomplete="off">
+          <span class="search-icon">&#8981;</span>
+        </label>
+      </div>
+
+      <div class="profile-block">
+        <div class="profile-icon">&#9673;</div>
+        <span>Llew</span>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <a class="side-link" href="#">
+          <span class="side-icon">&#8962;</span>
+          <span>Home</span>
+        </a>
+        <a class="side-link active" href="#">
+          <span class="side-icon">&#9636;</span>
+          <span>Sessions</span>
+        </a>
+        <a class="side-link" href="benchmarking.html">
+          <span class="side-icon">&#9871;</span>
+          <span>Benchmarking</span>
+        </a>
+        <a class="side-link" href="#">
+          <span class="side-icon">&#9680;</span>
+          <span>Animals</span>
+        </a>
+        <a class="side-link" href="#">
+          <span class="side-icon">&#8997;</span>
+          <span>Mobs</span>
+        </a>
+        <a class="side-link" href="#">
+          <span class="side-icon">&#9678;</span>
+          <span>Groups</span>
+        </a>
+        <a class="side-link" href="#">
+          <span class="side-icon">&#9112;</span>
+          <span>Draft Lists</span>
+        </a>
+        <a class="side-link" href="#">
+          <span class="side-icon">&#9881;</span>
+          <span>Data Fields</span>
+        </a>
+        <a class="side-link" href="#">
+          <span class="side-icon">&#8999;</span>
+          <span>Pedigree</span>
+        </a>
+        <a class="side-link" href="#">
+          <span class="side-icon">&#8670;</span>
+          <span>Upload</span>
+        </a>
+        <a class="side-link" href="#">
+          <span class="side-icon">&#8688;</span>
+          <span>Software</span>
+        </a>
+      </aside>
+
+      <main class="content">
+        <section class="sessions-layout">
+          <div class="table-panel">
+            <table class="sessions-table">
+              <thead>
+                <tr>
+                  <th class="checkbox-col">
+                    <div class="header-stack">
+                      <input id="select-all" type="checkbox">
+                      <span>Select All</span>
+                    </div>
+                  </th>
+                  <th>
+                    <div class="header-stack sortable">
+                      <span class="header-icon">&#9678;</span>
+                      <span>Stock Class</span>
+                    </div>
+                  </th>
+                  <th>
+                    <div class="header-stack sortable">
+                      <span class="header-icon">&#9636;</span>
+                      <span>Session Name</span>
+                    </div>
+                  </th>
+                  <th>
+                    <div class="header-stack sortable">
+                      <span class="header-icon">&#8962;</span>
+                      <span>Animals in Session</span>
+                    </div>
+                  </th>
+                  <th>
+                    <div class="header-stack sortable">
+                      <span class="header-icon">&#9723;</span>
+                      <span>Session Time</span>
+                    </div>
+                  </th>
+                  <th>
+                    <div class="header-stack sortable">
+                      <span class="header-icon">&#9878;</span>
+                      <span>Average Weight (kg)</span>
+                    </div>
+                  </th>
+                  <th>
+                    <div class="header-stack sortable">
+                      <span class="header-icon">&#177;</span>
+                      <span>Vs Regional Avg</span>
+                    </div>
+                  </th>
+                  <th>
+                    <div class="header-stack sortable">
+                      <span class="header-icon">&#9651;</span>
+                      <span>Average Daily Gain (ADG)</span>
+                    </div>
+                  </th>
+                  <th>
+                    <div class="header-stack sortable">
+                      <span class="header-icon">&#177;</span>
+                      <span>Vs Regional Avg</span>
+                    </div>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="sessions-body">
+                <tr>
+                  <td colspan="9" class="loading-row">Loading sessions...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <aside class="summary-panel">
+            <div class="summary-hero">
+              <div class="hero-overlay"></div>
+              <div class="hero-ring">
+                <strong id="session-count">--</strong>
+                <span>Sessions</span>
+              </div>
+            </div>
+            <div class="summary-blank"></div>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js?v=4"></script>
+</body>
+</html>
